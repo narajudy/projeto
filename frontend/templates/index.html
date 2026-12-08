@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 fw-bold text-dark mb-1">Roteiro de Reposição & Validade</h1>
+        <p class="text-muted mb-0">Ordem direta de etapas e conferência de vencimento no Atacadão</p>
+    </div>
+    <a href="/admin/" class="btn btn-outline-dark btn-sm">Gerenciar no Admin</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">Ordem</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th>Validade (PVPS)</th>
+                    <th>Qtd. Atual</th>
+                    <th>Status</th>
+                    <th class="pe-4">Checklist</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr class="{% if p.concluido %}table-light text-muted{% endif %}">
+                    <td class="ps-4 fw-bold text-primary">{{ p.prioridade }}º</td>
+                    <td class="fw-semibold">{{ p.nome }}</td>
+                    <td>{{ p.categoria }}</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            Vence: {{ p.validade|date:"d/m/Y" }}
+                        </span>
+                    </td>
+                    <td>{{ p.quantidade }} un.</td>
+                    <td>
+                        {% if p.quantidade > 0 %}
+                            <span class="badge bg-success-subtle text-success border border-success">NORMAL</span>
+                        {% else %}
+                            <span class="badge bg-danger-subtle text-danger border border-danger">EM FALTA</span>
+                        {% endif %}
+                    </td>
+                    <td class="pe-4">
+                        <a href="{% url 'alternar_concluido' p.id %}" class="text-decoration-none">
+                            {% if p.concluido %}
+                                <span class="badge bg-success">Concluído ✓</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Pendente (Marcar)</span>
+                            {% endif %}
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">
+                        Nenhum produto cadastrado na lista. Adicione itens pelo Admin.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}<html xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"><head>
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:_ApprovalStatus msdt:dt="string">0</mso:_ApprovalStatus>
+<mso:_ApprovalAssignedTo msdt:dt="string"></mso:_ApprovalAssignedTo>
+<mso:_ApprovalRespondedBy msdt:dt="string"></mso:_ApprovalRespondedBy>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
